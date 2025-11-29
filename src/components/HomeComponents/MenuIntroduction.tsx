@@ -4,9 +4,10 @@ import { textHome } from "@/data/textHome";
 import styles from "@/styles/textFont.module.css";
 import Link from "next/link";
 
+
 export default function MenuIntroduction({ language }: LanguageProps) {
   const textMenu = textHome[language].menuIntroduction;
-
+  const menuLanguage=language==="PT-BR"?"PTBR":"EN";
   return (
     <section
       className="w-full py-10 px-6 md:px-12 flex flex-col items-center justify-center gap-10 pt-3 "
@@ -43,7 +44,7 @@ export default function MenuIntroduction({ language }: LanguageProps) {
 
           <Link
             className={`${styles.MontserratLight} px-6 py-3 bg-transparent border-foreground border-2 font-semibold rounded-lg hover:bg-foreground hover:text-primary transition duration-300 w-fit mt-2 self-center md:self-start`}
-            href="#"
+            href={`pdfs/SOVRANO-${menuLanguage}.pdf`}
           >
             {textMenu.button}
           </Link>
@@ -58,7 +59,7 @@ export default function MenuIntroduction({ language }: LanguageProps) {
           viewport={{ once: true, amount: 0.2 }}
         >
           <img
-            src="MenuDishes/tiramisu.png"
+            src="Gallery/tiramisu.png"
             alt={textMenu.titleT}
             className="w-[85%] sm:w-[70%] md:w-[420px] lg:w-[520px] xl:w-[600px] h-auto object-cover rounded-lg shadow-lg"
           />

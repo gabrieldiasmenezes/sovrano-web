@@ -40,7 +40,7 @@ export const textHome = {
           title: "Exclusividade Discreta",
           subtitle:
             "Nossa presença é um segredo conhecido apenas por quem atravessa nossas portas. Um refúgio de sofisticação, onde privacidade e elegância coexistem.",
-          img: "/Gallery/PhotoExperience.jpg",
+          img: "/Gallery/image4.jpg",
         },
       ],
     },
@@ -96,7 +96,7 @@ export const textHome = {
           title: "Discreet Exclusivity",
           subtitle:
             "Our presence is a secret known only to those who cross our doors. A sanctuary of refinement where privacy and elegance coexist.",
-          img: "/Gallery/PhotoExperience.jpg",
+          img: "/Gallery/image4.jpg",
         },
       ],
     },

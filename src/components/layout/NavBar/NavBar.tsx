@@ -33,11 +33,7 @@ export default function NavBar({ language }: NavBarProps) {
           <button
             className={`
               ${styles.MontserratLight} px-4 py-2 rounded-md border transition-all
-              ${theme === "light"
-                ? "bg-foreground text-primary hover:bg-transparent"
-                : "bg-primary text-foreground hover:bg-transparent hover:text-primary"
-              }
-            `}
+                 bg-primary text-foreground hover:bg-transparent hover:text-primary`}
           >
             <Link href={"#"}>{navBarItens[language].reservation}</Link>
           </button>

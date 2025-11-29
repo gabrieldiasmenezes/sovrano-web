@@ -8,8 +8,8 @@ export default function AboutName({ language }: LanguageProps) {
   const text = textAbout[language].aboutName;
 
   return (
-    <section className="w-full py-24 px-6 md:px-16 flex justify-center">
-      <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
+    <section className="w-full py-24 px-6 md:px-16 flex justify-center" data-theme="light">
+      <div className="max-w-6xl w-full flex flex-col-reverse md:flex-row gap-14 items-center">
 
         {/* IMAGEM AJUSTADA */}
         <motion.div
