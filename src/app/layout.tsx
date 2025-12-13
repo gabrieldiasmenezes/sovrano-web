@@ -3,6 +3,7 @@ import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "./context/LanguageContext";
 import { VisualThemeProvider } from "./context/VisualThemeProvider";
+import AuthProvider from "./context/AuthContext";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -28,11 +29,15 @@ export default function RootLayout({
       <body
         className={`${montserrat.variable} antialiased`}
       >
-        <VisualThemeProvider>
-          <LanguageProvider>
-            {children}
-          </LanguageProvider>
-        </VisualThemeProvider>
+          <VisualThemeProvider>
+            <LanguageProvider>
+              <AuthProvider>
+                {children}
+              </AuthProvider>
+            </LanguageProvider>
+          </VisualThemeProvider>
+
+
       </body>
     </html>
   );

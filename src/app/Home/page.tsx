@@ -1,5 +1,4 @@
 "use client";
-//import styles from "@/styles/textFont.module.css";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { textHome } from "@/data/textHome";
 import useSectionThemeObserver from "@/hooks/useSectionThemeObserver";

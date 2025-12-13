@@ -3,6 +3,7 @@ import ChangeLanguage from "./ChangeLanguage";
 import Hero from "./Hero";
 import NavBar from "./NavBar/NavBar";
 
+
 type FixedComponentProps={
     language:Language;
     title:string;

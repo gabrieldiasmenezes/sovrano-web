@@ -3,6 +3,8 @@
 import Link from "next/link"
 import styles from "@/styles/textFont.module.css";
 import { navBarItens } from "../../data/navBarItens";
+import { useContext } from "react";
+import {AuthContext} from "@/app/context/AuthContext";
 
 
 type HeroProps={
@@ -11,6 +13,8 @@ type HeroProps={
     subtitle:string;
 }
 export default function Hero({language,title,subtitle}:HeroProps){
+    const {user}=useContext(AuthContext);
+    const reservationLink= user ? "/ReservationForm" : "/Login";
 
     return(
         <>
@@ -27,7 +31,7 @@ export default function Hero({language,title,subtitle}:HeroProps){
 
                     {/* BOTÃO DE RESERVA MOBILE */}
                     <button className={`${styles.MontserratLight} md:hidden bg-foreground text-primary py-2 px-5 mt-4 w-fit mx-auto border border-foreground rounded-md hover:bg-transparent transition-all`}>
-                        <Link href="#">{navBarItens[language].reservation}</Link>
+                        <Link href={reservationLink}>{navBarItens[language].reservation}</Link>
                     </button>
 
                 </div>

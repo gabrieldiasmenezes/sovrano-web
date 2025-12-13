@@ -1,15 +1,17 @@
 
 type BackgroundProps = {
     image:string;
+    position?:string;
 }
 
-export default function Background({image}:BackgroundProps) {
+export default function Background({image,position}:BackgroundProps) {
+    const pos=position === undefined ? "absolute" : position;
     return (
         <>
-            <div className="absolute top-0 left-0 w-full h-full bg-black/70 z-[-1]" />
+            <div className={`${pos} top-0 left-0 w-full h-full bg-black/70 z-[-1]`} />
 
             <img
-                className="absolute top-0 left-0 w-full h-full object-cover z-[-2]"
+                className={`${pos} top-0 left-0 w-full h-full object-cover z-[-2]`}
                  src={image}
                 alt="HeroHome"
             />

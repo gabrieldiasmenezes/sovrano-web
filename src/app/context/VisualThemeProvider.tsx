@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState } from "react";
 
-type VisualTheme = "light" | "dark" | "image";
+type VisualTheme = "light" | "dark";
 
 type VisualThemeContextProps = {
     theme: VisualTheme;
@@ -10,12 +10,12 @@ type VisualThemeContextProps = {
 };
 
 const VisualThemeContext = createContext<VisualThemeContextProps>({
-    theme: "light",
+    theme: "dark",
     setTheme: () => {},
 });
 
 export const VisualThemeProvider = ({ children }: { children: React.ReactNode }) => {
-    const [theme, setTheme] = useState<VisualTheme>("light");
+    const [theme, setTheme] = useState<VisualTheme>("dark");
 
     return (
         <VisualThemeContext.Provider value={{ theme, setTheme }}>

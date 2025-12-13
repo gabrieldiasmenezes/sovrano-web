@@ -7,13 +7,17 @@ import MobileMenuButton from "./MobileMenuButton";
 import useMenu from "@/hooks/useMenu";
 import { useVisualTheme } from "@/app/context/VisualThemeProvider";
 import { navBarItens } from "@/data/navBarItens";
+import { useContext } from "react";
+import {AuthContext} from "@/app/context/AuthContext";
 
 
 export type NavBarProps = { language: Language };
 export default function NavBar({ language }: NavBarProps) {
   const { isOpen, toggle, close } = useMenu();
+  const {user}=useContext(AuthContext);
   const { theme } = useVisualTheme();
   const textColor = theme === "dark" ? "text-primary" : "text-foreground";
+  const reservationLink= user ? "/ReservationForm" : "/Login";
 
 
   return (
@@ -35,7 +39,7 @@ export default function NavBar({ language }: NavBarProps) {
               ${styles.MontserratLight} px-4 py-2 rounded-md border transition-all
                  bg-primary text-foreground hover:bg-transparent hover:text-primary`}
           >
-            <Link href={"#"}>{navBarItens[language].reservation}</Link>
+            <Link href={reservationLink}>{navBarItens[language].reservation}</Link>
           </button>
         </div>
       </nav>
