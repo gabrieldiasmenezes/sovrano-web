@@ -27,6 +27,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
                 auth.setUser(me);
             } catch {
                 AuthService.logout();
+                auth.setUser(null);
             } finally {
                 setAuthLoading(false);
             }
@@ -36,24 +37,48 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     }, [auth]);
 
     /* ========= LOGIN ========= */
-    const login = async (email: string, password: string) => {
-        await AuthService.login(email, password);
-        const me = await UserService.getMe();
-        auth.setUser(me);
+    const login = async (email: string, password: string): Promise<boolean> => {
+        auth.setLoading(true);
+        auth.setError(null);
+
+        try {
+            await AuthService.login(email, password);
+            const me = await UserService.getMe();
+            auth.setUser(me);
+            return true;
+        } catch (err) {
+            auth.setError(err as ErrorLanguage);
+            return false;
+        } finally {
+            auth.setLoading(false);
+        }
     };
 
     /* ========= SIGN UP ========= */
-    const signUp = async (user: NewUser) => {
-        await UserService.create(user);
-        await AuthService.login(user.email, user.password);
-        const me = await UserService.getMe();
-        auth.setUser(me);
+    const signUp = async (user: NewUser): Promise<boolean> => {
+        auth.setLoading(true);
+        auth.setError(null);
+
+        try {
+            await UserService.create(user);
+            await AuthService.login(user.email, user.password);
+            const me = await UserService.getMe();
+            auth.setUser(me);
+            return true;
+        } catch (err) {
+            auth.setError(err as ErrorLanguage);
+            return false;
+        } finally {
+            auth.setLoading(false);
+        }
     };
 
     /* ========= LOGOUT ========= */
     const logout = () => {
+        auth.setLoading(true);
         AuthService.logout();
         auth.setUser(null);
+        auth.setLoading(false);
     };
 
     return (
@@ -63,7 +88,6 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
                 loading: auth.loading,
                 error: auth.error,
                 authLoading,
-
                 login,
                 signUp,
                 logout,

@@ -29,9 +29,13 @@ export default function SignUp(){
 
     const handleSignUp = async (e: React.FormEvent) => {
         e.preventDefault();
-        await signUp(newUser);
-        router.push("/UserPage");
-    }
+
+        const success = await signUp(newUser);
+
+        if (success) {
+            router.push("/UserPage");
+        }
+    };
 
     if(loading) return <LoadingPage/>;
 

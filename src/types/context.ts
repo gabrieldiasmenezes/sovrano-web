@@ -6,8 +6,8 @@ export type AuthContextType = {
     authLoading: boolean;
     error: ErrorLanguage | null;
 
-    login: (email: string, password: string) => Promise<void>;
-    signUp: (user: NewUser) => Promise<void>;
+    login: (email: string, password: string) => Promise<boolean>;
+    signUp: (user: NewUser) => Promise<boolean>;
     logout: () => void;
 
     updateAccount: (name: string, phone: string) => Promise<void>;

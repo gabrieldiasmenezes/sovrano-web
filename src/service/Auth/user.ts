@@ -12,7 +12,13 @@ export const UserService = {
             headers: authHeader(),
         });
 
-        if (!response.ok) throw new Error();
+        if (!response.ok) {
+            throw {
+                "PT-BR": "Sessão expirada. Faça login novamente.",
+                "EN": "Session expired. Please login again.",
+            } as ErrorLanguage;
+        }
+
         return response.json();
     },
 
@@ -27,7 +33,7 @@ export const UserService = {
             throw {
                 "PT-BR": "Erro ao criar a conta.",
                 "EN": "Error creating account.",
-            };
+            } as ErrorLanguage;
         }
     },
 
@@ -41,7 +47,13 @@ export const UserService = {
             body: JSON.stringify({ name, phone }),
         });
 
-        if (!response.ok) throw new Error();
+        if (!response.ok) {
+            throw {
+                "PT-BR": "Erro ao atualizar dados.",
+                "EN": "Error updating account.",
+            } as ErrorLanguage;
+        }
+
         return response.json();
     },
 
@@ -55,7 +67,12 @@ export const UserService = {
             body: JSON.stringify({ currentPassword, newPassword }),
         });
 
-        if (!response.ok) throw new Error();
+        if (!response.ok) {
+            throw {
+                "PT-BR": "Erro ao alterar a senha.",
+                "EN": "Error changing password.",
+            } as ErrorLanguage;
+        }
     },
 
     async delete() {
@@ -64,6 +81,11 @@ export const UserService = {
             headers: authHeader(),
         });
 
-        if (!response.ok) throw new Error();
+        if (!response.ok) {
+            throw {
+                "PT-BR": "Erro ao excluir a conta.",
+                "EN": "Error deleting account.",
+            } as ErrorLanguage;
+        }
     },
 };

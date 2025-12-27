@@ -21,9 +21,13 @@ export default function Login(){
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
-        await login(email,password);
-        router.push("/UserPage");
-    }
+
+        const success = await login(email, password);
+
+        if (success) {
+            router.push("/UserPage");
+        }
+    };
 
     if(loading) return <LoadingPage/>;
 
