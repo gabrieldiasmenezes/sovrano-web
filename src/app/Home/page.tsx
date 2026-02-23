@@ -1,24 +1,44 @@
-import Footer from "../../components/Footer/Footer";
-import PageHeader from "../../components/PageHeader";
-import { ContactMap } from "./ComponentsHome/ContactMap";
-import { DescriptionSovrano } from "./ComponentsHome/DescriptionSovrano";
-import ImagesCarousel from "./ComponentsHome/ImagesCarousel";
-import { IntrodutionMenu } from "./ComponentsHome/IntrodutionMenu";
+"use client";
+import { useLanguage } from "@/app/context/LanguageContext";
+import { textHome } from "@/data/textHome";
+import useSectionThemeObserver from "@/hooks/useSectionThemeObserver";
+import ExperienceSection from "@/components/HomeComponents/ExperienceSection";
+
+import MenuIntroduction from "@/components/HomeComponents/MenuIntroduction";
+import PhilosophySovrano from "@/components/HomeComponents/PhilosophySovrano";
+import Location from "@/components/HomeComponents/Location";
+import Footer from "@/components/layout/Footer";
+import FixedComponent from "@/components/layout/FixedComponent";
 
 
 export default function HomePage() {
-    const title = "Uma experiência gastronômica sofisticada para paladares exigentes.";
-    const subtitle = "Sabores refinados, ambiente exclusivo e um serviço impecável. Descubra o Sovrano.";
-    const image = "Backgrounds/backgroundHome.jpg";
-    
-    return (
-        <>
-            <PageHeader title={title} subtitle={subtitle} image={image}/>
-            <DescriptionSovrano/>
-            <ImagesCarousel/>
-            <IntrodutionMenu/>
-            <ContactMap/>
-            <Footer/>
-        </>
-    );
+  const { language } = useLanguage();
+  const image = "Backgrounds/BackgroundHome.jpg";
+  const text = textHome[language];
+
+  useSectionThemeObserver();
+
+  return (
+    <main className="relative w-full min-h-screen">
+
+      <FixedComponent 
+        language={language} 
+        title={text.hero.title} 
+        subtitle={text.hero.subtitle} 
+        image={image}
+      />
+
+      <ExperienceSection language={language} />
+
+      <MenuIntroduction language={language}/>
+
+      <PhilosophySovrano language={language}/>
+
+      <Location language={language}/>
+
+      <Footer language={language}/>
+
+
+    </main>
+  );
 }

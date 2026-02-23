@@ -55,15 +55,15 @@ body {
 
 :root {
   --radius: 0.625rem;
-  --background: #FAF3EB;
+  --background: #F6EADB;
   --foreground: #6B5645;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #FAF3EB;
+  --primary: #F6EADB;
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: #6B5645;
+  --secondary: #D8C8B8;
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
@@ -132,38 +132,7 @@ main {
   flex-direction: column;
 }
 
-section {
-  padding-top: 2rem;
-  padding-bottom: 2rem;
-}
 
-h2 {
-  text-align: center;
-}
-
-.flex {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.max-w-7xl {
-  max-width: 1280px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.ml-12 {
-  margin-left: 3rem;
-}
-
-.text-center {
-  text-align: center;
-}
-
-.leading-relaxed {
-  line-height: 1.75;
-}
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -172,3 +141,4 @@ h2 {
     @apply bg-background text-foreground;
   }
 }
+
