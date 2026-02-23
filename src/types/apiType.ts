@@ -11,3 +11,15 @@ export type NewUser={
     password:string;
 }
 
+
+export type ReservationStatus = "Pending" | "Confirmed" | "Canceled";
+
+export type Reservation= {
+  id: number;
+  date: string;
+  time: string;
+  guests: number;
+  status: ReservationStatus;
+}
+
+
